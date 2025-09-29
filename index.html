@@ -13,8 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
-    
-</head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> </head>
 <body>
     
     <header class="main-header">
@@ -24,7 +23,9 @@
                 <span class="logo-text">KARACA TEKEL</span>
             </div>
 
-            <nav class="main-nav">
+            <i class="fas fa-bars menu-toggle" id="menuToggle"></i> 
+            
+            <nav class="main-nav" id="mainNav">
                 <a href="index.html">ANA SAYFA</a>
                 <a href="cesitlerimiz.html">ÇEŞİTLERİMİZ</a>
                 <a href="hizmetlerimiz.html">SERVİS BÖLGELERİMİZ</a>
@@ -201,11 +202,26 @@
     <i class="fab fa-whatsapp"></i>
 </a>
     
-<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script> 
+<script src="auto-slider.js"></script>
     
-    <script src="auto-slider.js"></script>
-    
-    <script src="scroll-header.js"></script> 
+    <script>
+        // HEADER KAYDIRMA KODU (Mevcut kodun)
+        let prevScrollpos = window.pageYOffset;
+        window.onscroll = function() {
+            let currentScrollPos = window.pageYOffset;
+            const header = document.querySelector(".main-header");
+            if (prevScrollpos > currentScrollPos) {
+                header.classList.remove("hidden");
+            } else if (currentScrollPos > 100) { 
+                header.classList.add("hidden");
+            }
+            prevScrollpos = currentScrollPos;
+        }
 
+        // YENİ MOBİL MENÜ KODU
+        document.getElementById('menuToggle').onclick = function() {
+            document.getElementById('mainNav').classList.toggle('open');
+        }
+    </script> 
 </body>
 </html>

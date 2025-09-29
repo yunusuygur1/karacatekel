@@ -503,9 +503,6 @@ body {
 /* --- YENİ SAYFALAR İÇİN GENEL STİLLER (CESİTLERİMİZ.HTML) --- */
 
 /* Hero Slider'ın yerini alan sabit başlık alanı */
-/* --- YENİ SAYFALAR İÇİN GENEL STİLLER (CESİTLERİMİZ.HTML) --- */
-
-/* Hero Slider'ın yerini alan sabit başlık alanı */
 .page-hero-title {
     height: 300px; /* Sabit yükseklik */
     background-image: url('images/urun_hero_bg.jpg'); /* Resim yolu */
@@ -523,7 +520,6 @@ body {
     overflow: hidden; /* Taşmayı engelle */
 }
 
-/* Hero içeriği (yazılar) */
 /* Hero içeriği (yazılar) */
 .page-hero-title .hero-content {
     /* Buradaki position: absolute; kuralını KALDIRIYORUZ! */
@@ -654,6 +650,18 @@ body {
 
 /* --- MOBİL UYARLAMALAR --- */
 
+/* --- YENİ EKLENECEK MOBİL MENÜ STİLLERİ --- */
+
+/* Hamburger İkonu */
+.menu-toggle {
+    display: none; /* Masaüstünde gizle */
+    font-size: 1.5em;
+    color: #383f48;
+    cursor: pointer;
+    order: 1; /* Logodan hemen sonra gelsin */
+    padding: 5px;
+}
+
 /* Tablet ve Büyük Mobil Cihazlar (992px'e kadar) */
 @media (max-width: 992px) {
     .intro-container {
@@ -678,15 +686,59 @@ body {
 
 /* Mobil Cihazlar (768px'e kadar) */
 @media (max-width: 768px) {
-    /* Header/Navigasyon Gizleme */
-    .main-nav {
-        display: none; /* Mobil menü için farklı bir çözüm gerekebilir */
+    /* Header/Navigasyon Gizleme - Mobil Menü Aktif */
+    .menu-toggle {
+        display: block; /* Hamburger ikonunu göster */
+        margin-left: 10px;
     }
+    
     .header-container {
-        justify-content: center;
+        justify-content: space-between; /* Header içindeki öğeleri yan yana yay */
     }
+
+    .main-nav {
+        /* Menüyü dikey yap ve ekranın tamamını kaplaması için ayarla */
+        position: absolute;
+        top: 60px; /* Header yüksekliği kadar aşağıdan başla */
+        left: 0;
+        width: 100%;
+        height: auto; /* İçeriğe göre yükseklik */
+        background-color: #ffffff;
+        flex-direction: column; /* Linkleri alt alta diz */
+        align-items: center;
+        padding: 20px 0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        display: none; /* Varsayılan olarak menüyü gizle */
+        z-index: 999;
+    }
+
+    .main-nav a {
+        width: 100%;
+        text-align: center;
+        padding: 15px 0;
+        border-bottom: 1px solid #eee;
+    }
+    .main-nav a:last-child {
+        border-bottom: none;
+    }
+
+    /* JavaScript ile aktif olacak sınıf */
+    .main-nav.open {
+        display: flex;
+    }
+
+    /* Telefon butonu ve logo hizalamasını mobil için ayarla */
     .logo {
-        margin-right: 10px;
+        margin-right: auto; /* Butonu sağa iter */
+    }
+    .phone-button {
+        /* Mobil menü ikonunun yanında kalsın */
+        padding: 8px 12px;
+        font-size: 0.9em;
+    }
+    .phone-button .fa-whatsapp {
+        margin-right: 5px;
+        font-size: 1em;
     }
 
     /* Hero Slider ve İçerik */

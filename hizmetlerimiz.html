@@ -128,7 +128,10 @@
                 <img src="images/karacatekel.png" alt="Karaca Tekel Logo">
                 <span class="logo-text">KARACA TEKEL</span>
             </div>
-            <nav class="main-nav">
+
+            <i class="fas fa-bars menu-toggle" id="menuToggle"></i> 
+            
+            <nav class="main-nav" id="mainNav">
                 <a href="index.html">ANA SAYFA</a>
                 <a href="cesitlerimiz.html">ÇEŞİTLERİMİZ</a>
                 <a href="bolgelerimiz.html" class="active">SERVİS BÖLGELERİMİZ</a>
@@ -232,7 +235,7 @@
         </div>
     
         <div class="footer-bottom">
-            <p>Karaca Tekel &copy; 2024. Tüm Hakları Saklıdır.</p>
+            <p>Karaca Tekel © 2024. Tüm Hakları Saklıdır.</p>
         </div>
     </footer>
     <a href="https://wa.me/905015169200" class="whatsapp-button" target="_blank">
@@ -247,10 +250,15 @@
             const header = document.querySelector(".main-header");
             if (prevScrollpos > currentScrollPos) {
                 header.classList.remove("hidden");
-            } else if (currentScrollPos > 100) { // Sadece aşağı kayarken ve belli bir mesafeden sonra gizle
+            } else if (currentScrollPos > 100) { 
                 header.classList.add("hidden");
             }
             prevScrollpos = currentScrollPos;
+        }
+
+        // YENİ MOBİL MENÜ KODU EKLENDİ
+        document.getElementById('menuToggle').onclick = function() {
+            document.getElementById('mainNav').classList.toggle('open');
         }
     </script>
 

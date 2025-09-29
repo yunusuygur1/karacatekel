@@ -6,17 +6,19 @@
   <title>Ürün Çeşitlerimiz | Karaca Tekel</title>
   <link rel="icon" type="image/png" href="krcicon.png"> 
   <link rel="stylesheet" href="style.css">
-</head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"> </head>
 <body>
 
-  <!-- HEADER -->
   <header class="main-header">
     <div class="header-container">
       <div class="logo">
         <img src="images/karacatekel.png" alt="Karaca Tekel Logo">
         <span class="logo-text">KARACA TEKEL</span>
       </div>
-      <nav class="main-nav">
+      
+      <i class="fas fa-bars menu-toggle" id="menuToggle"></i> 
+
+      <nav class="main-nav" id="mainNav"> 
         <a href="index.html">ANA SAYFA</a>
         <a href="cesitlerimiz.html" class="active">ÇEŞİTLERİMİZ</a>
         <a href="hizmetlerimiz.html">SERVİS BÖLGELERİMİZ</a>
@@ -28,7 +30,6 @@
     </div>
   </header>
 
-  <!-- HERO -->
   <section class="page-hero-title">
     <img src="images/web.jpg" alt="Ürün Arka Planı" class="hero-bg-image">
     <div class="hero-content">
@@ -37,8 +38,7 @@
     </div>
   </section>
 
-  <!-- PRODUCT LIST -->
-<section class="product-list-section">
+  <section class="product-list-section">
     <div class="list-container">
         
         <h2 class="main-section-title">DETAYLI ÜRÜN KATEGORİLERİMİZ</h2>
@@ -98,7 +98,6 @@
     </div>
 </section>
 
-  <!-- FOOTER -->
   <footer class="main-footer">
     <div class="footer-container">
       <div class="footer-column contact-info">
@@ -127,12 +126,11 @@
           <li>Pendik (Seçili Bölgeler)</li>
         </ul>
       </div>
-    <div class="footer-bottom">
+    </div> <div class="footer-bottom">
       <p>Karaca Tekel &copy; 2024. Tüm Hakları Saklıdır.</p>
     </div>
   </footer>
 
-  <!-- Whatsapp Floating -->
   <a href="https://wa.me/905015169200" class="whatsapp-button" target="_blank">
     <i class="fab fa-whatsapp"></i>
   </a>
@@ -142,15 +140,19 @@
     let prevScrollpos = window.pageYOffset;
     window.onscroll = function() {
       let currentScrollPos = window.pageYOffset;
+      const header = document.querySelector(".main-header");
       if (prevScrollpos > currentScrollPos) {
-        document.querySelector(".main-header").classList.remove("hidden");
-      } else {
-        document.querySelector(".main-header").classList.add("hidden");
+        header.classList.remove("hidden");
+      } else if (currentScrollPos > 100) { 
+        header.classList.add("hidden");
       }
       prevScrollpos = currentScrollPos;
     }
-  </script>
 
-  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    // YENİ MOBİL MENÜ KODU EKLENDİ
+    document.getElementById('menuToggle').onclick = function() {
+        document.getElementById('mainNav').classList.toggle('open');
+    }
+  </script>
 </body>
 </html>
