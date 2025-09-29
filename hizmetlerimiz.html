@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servis Bölgelerimiz | Karaca Tekel Hızlı Paket Servis</title>
+    <link rel="icon" type="image/png" href="krcicon.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* Harita ve Alan Stilleri */
+        .map-section {
+            padding: 60px 0;
+            background-color: #f7faff;
+        }
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .map-frame {
+            width: 100%;
+            height: 450px;
+            border: 5px solid #4285F4;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        .map-frame iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .service-areas-grid {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .area-info {
+            flex-basis: 40%;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .area-list-wrapper {
+            flex-basis: 60%;
+        }
+
+        .area-info h2, .area-list-wrapper h2 {
+            font-family: "Archivo Black", sans-serif;
+            font-size: 2em;
+            color: #4285F4;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        .area-info p {
+            font-size: 1.1em;
+            line-height: 1.6;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .mahal-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            column-count: 3; /* Mahalleleri 3 sütuna ayır */
+            column-gap: 30px;
+        }
+        .mahal-list li {
+            font-size: 1em;
+            padding: 6px 0;
+            color: #383f48;
+            position: relative;
+            padding-left: 20px;
+            break-inside: avoid; /* Mobil ve sütunlu görünümde listenin bölünmesini engeller */
+        }
+        .mahal-list li::before {
+            content: "\f058"; /* Font Awesome Check Circle İkonu */
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            color: #25d366;
+            position: absolute;
+            left: 0;
+            top: 7px;
+            font-size: 0.9em;
+        }
+        
+        /* Mobil Uyarlama (768px altı) */
+        @media (max-width: 768px) {
+            .service-areas-grid {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .area-info, .area-list-wrapper {
+                flex-basis: 100%;
+            }
+            .mahal-list {
+                column-count: 2; /* Mobil cihazda 2 sütun */
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .mahal-list {
+                column-count: 1; /* Küçük mobilde 1 sütun */
+            }
+            .area-info h2, .area-list-wrapper h2 {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/karacatekel.png" alt="Karaca Tekel Logo">
+                <span class="logo-text">KARACA TEKEL</span>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html">ANA SAYFA</a>
+                <a href="cesitlerimiz.html">ÇEŞİTLERİMİZ</a>
+                <a href="bolgelerimiz.html" class="active">SERVİS BÖLGELERİMİZ</a>
+                <a href="iletisim.html">İLETİŞİM</a>
+            </nav>
+            <a href="https://wa.me/905015169200" class="phone-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> 0 501 516 92 00
+            </a>
+        </div>
+    </header>
+
+    <section class="page-hero-title">
+        <div class="hero-content">
+            <h1>Servis Bölgelerimiz</h1>
+            <p>Hızlı paket servisimizle hizmet verdiğimiz tüm bölgeler ve mahalleler.</p>
+        </div>
+    </section>
+
+    <section class="map-section">
+        <div class="map-container">
+            
+            <div class="map-frame">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d152575.52494511397!2d29.176472251367188!3d40.96541579999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cad4ab4b63ff83%3A0x10f74221a7df70a5!2sSultanbeyli%2C%20%C4%B0stanbul!5e0!3m2!1str!2str!4v1700000000000!5m2!1str!2str" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <div class="service-areas-grid">
+                
+                <div class="area-info">
+                    <h2>Paket Servis Alanımız</h2>
+<p>
+    Karaca Tekel olarak ana dağıtım ve paket servis bölgemiz sadece Sultanbeyli değil, tüm Anadolu Yakası'dır. Sultanbeyli'nin tüm mahallelerine ortalama 15-35 dakika gibi rekor bir sürede ulaşım garantisi veriyoruz.
+</p>
+<p>
+    Anadolu Yakası'nın diğer ilçeleri olan Ümraniye, Çekmeköy, Sancaktepe, Pendik, Tuzla ve Kartal gibi tüm bölgelere yoğunluk durumuna göre en hızlı şekilde, soğuk zincir güvencesiyle servis yapmaktayız. 
+</p>
+<p>
+    Hizmet almak istediğiniz bölge ve tahmini teslim süresi için hemen bize ulaşın!
+</p>
+<a href="https://wa.me/905015169200" class="btn-primary" style="margin-top: 15px; display: inline-block;">Hemen WhatsApp'tan Konum Gönder</a>
+                </div>
+
+                <div class="area-list-wrapper">
+                    <h2>Sultanbeyli ve Tüm Anadolu Yakası</h2>
+                    <ul class="mahal-list">
+                        <li> Sancaktepe </li>
+                        <li> Sarıgazi </li>
+                        <li> Pendik</li>
+                        <li> Kurtköy </li>
+                        <li> Kartal </li>
+                        <li> Maltepe </li>
+                        <li> Ataşehir </li>
+                        <li> Bostancı </li>
+                        <li> Üsküdar </li>
+                        <li> Kadıköy </li>
+                        <li> Tuzla </li>
+                        <li> Çekmeköy </li>
+                        <li> Beykoz </li>
+                        <li> Ümraniye </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+    
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-column contact-info">
+                <div class="footer-logo">KARACA TEKEL</div>
+                <p>
+                    İstanbul Sultanbeyli'nin en hızlı tekel sipariş hattı. Siparişleriniz 15 dakikada kapınızda!
+                </p>
+                
+                <p class="contact-detail">
+                    <i class="fas fa-phone-alt"></i> Telefon: <a href="tel:05528067596">0 552 806 75 96</a>
+                </p>
+                <p class="contact-detail">
+                    <i class="fas fa-clock"></i> Paket Servis: 07:00 - 02:30
+                </p>
+            </div>
+    
+            <div class="footer-column quick-links">
+                <h4>Hızlı Erişim</h4>
+                <ul>
+                    <li><a href="index.html">Ana Sayfa</a></li>
+                    <li><a href="cesitlerimiz.html">Ürün Çeşitleri</a></li>
+                    <li><a href="bolgelerimiz.html">Servis Bölgelerimiz</a></li>
+                    <li><a href="iletisim.html">İletişim</a></li>
+                </ul>
+            </div>
+    
+            <div class="footer-column service-areas">
+                <h4>Başlıca Servis Bölgeleri</h4>
+                <ul>
+                    <li>Sultanbeyli (Tüm Mahalleler)</li>
+                    <li>Sancaktepe (Seçili Bölgeler)</li>
+                    <li>Çekmeköy (Seçili Bölgeler)</li>
+                    <li>Pendik (Seçili Bölgeler)</li>
+                </ul>
+            </div>
+        </div>
+    
+        <div class="footer-bottom">
+            <p>Karaca Tekel &copy; 2024. Tüm Hakları Saklıdır.</p>
+        </div>
+    </footer>
+    <a href="https://wa.me/905015169200" class="whatsapp-button" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <script>
+        // Header Kaydırma Efekti
+        let prevScrollpos = window.pageYOffset;
+        window.onscroll = function() {
+            let currentScrollPos = window.pageYOffset;
+            const header = document.querySelector(".main-header");
+            if (prevScrollpos > currentScrollPos) {
+                header.classList.remove("hidden");
+            } else if (currentScrollPos > 100) { // Sadece aşağı kayarken ve belli bir mesafeden sonra gizle
+                header.classList.add("hidden");
+            }
+            prevScrollpos = currentScrollPos;
+        }
+    </script>
+
+</body>
+</html>
