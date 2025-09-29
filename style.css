@@ -51,7 +51,7 @@ body {
 }
 
 .logo-text {
-    font-weight: 600;
+    font-weight: 601; /* 600 yaptım */
 }
 
 /* Menü Alanı */
@@ -823,6 +823,50 @@ body {
     }
     .payment-icons, .social-icons {
         text-align: center;
+    }
+
+    /* ============================================== */
+    /* MOBİL UYUMLULUK: Hero Butonları için Düzenleme */
+    /* ============================================== */
+    
+    /* Hero İçerik Alanı */
+    .hero-content {
+        /* Butonlar alt alta sıralanacak şekilde hizalamayı değiştir */
+        text-align: center;
+        /* Metin okunurluğunu artırmak için genişliği artırabilirsin */
+        max-width: 90%; 
+        padding: 20px;
+    }
+
+    /* Hero Başlık ve Paragrafı (Metin Boyutu Ayarı) */
+    .hero-content h1 {
+        font-size: 1.8em; /* Başlığı küçült */
+    }
+    .hero-content p {
+        font-size: 1em; /* Paragrafı küçült */
+    }
+
+    /* Butonların Genel Stili */
+    .hero-content a.btn-primary {
+        /* Butonları tam genişlikte yap ve üstten biraz boşluk bırakarak alt alta geçmesini sağla */
+        display: block;
+        width: 100%; /* Tam genişlik */
+        max-width: 300px; /* Çok geniş ekranda bile kontrol altında tut */
+        margin: 10px auto 0 auto; /* Üstten boşluk ve ortalama */
+        font-size: 1em; /* Mobil için uygun boyutta tut */
+    }
+    
+    /* İkinci ve sonraki butonlara ek boşluk verme (zaten margin-top var) */
+    .hero-content a.btn-primary + a.btn-primary {
+        margin-top: 15px;
+    }
+    
+    /* Slayt Görsellerini Mobil Cihaza Daha İyi Odaklama (Opsiyonel) */
+    .hero-slider img {
+        /* Görselin yüksekliğini artırarak alanın daha iyi kaplanmasını sağla */
+        height: 100vh;
+        object-fit: cover;
+        object-position: 50% 50%; /* Görseli ortala */
     }
 }
 
