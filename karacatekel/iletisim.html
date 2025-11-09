@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İletişim | Karaca Tekel Sipariş ve Destek Hattı</title>
+    <link rel="icon" type="image/png" href="krcicon.png">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* İLETİŞİM SAYFASINA ÖZEL STİLLER */
+        .contact-section {
+            padding: 60px 0;
+            background-color: #f7faff;
+        }
+        .contact-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        /* Sol Alan: Telefon Butonları ve Bilgi */
+        .contact-info-area {
+            flex-basis: 40%;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        .contact-info-area h2 {
+            font-family: "Archivo Black", sans-serif;
+            color: #383f48;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+        .phone-buttons-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* İki sütunlu butonlar */
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .contact-phone-btn {
+            display: block;
+            background-color: #3e6df9;
+            color: white;
+            padding: 12px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.2s;
+            font-size: 1em;
+        }
+        .contact-phone-btn:hover {
+            background-color: #2b55c9;
+        }
+        .contact-phone-btn i {
+            margin-right: 5px;
+        }
+        .whatsapp-large-btn {
+            display: block;
+            background-color: #25d366;
+            color: white;
+            padding: 15px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background-color 0.2s;
+            font-size: 1.2em;
+            margin-top: 10px;
+        }
+        .whatsapp-large-btn:hover {
+            background-color: #1da851;
+        }
+        .info-detail {
+            text-align: left;
+            margin: 15px 0;
+            color: #555;
+            font-size: 1em;
+        }
+        .info-detail i {
+            color: #4285F4;
+            margin-right: 10px;
+        }
+
+
+        /* Sağ Alan: Form */
+        .contact-form-area {
+            flex-basis: 60%;
+        }
+        .contact-form-area h2 {
+            font-family: "Archivo Black", sans-serif;
+            color: #383f48;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            box-sizing: border-box;
+            font-size: 1em;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+        .contact-form button {
+            background-color: #4285F4;
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .contact-form button:hover {
+            background-color: #3a75e0;
+        }
+        
+        /* Mobil Uyarlama */
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .contact-info-area, .contact-form-area {
+                flex-basis: 100%;
+                width: 100%;
+                padding: 15px;
+            }
+            .phone-buttons-grid {
+                grid-template-columns: 1fr; /* Mobil cihazda butonları tek sütun yap */
+                gap: 10px;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+   
+    <header class="main-header">
+    <div class="header-container">
+        <a href="index.html" class="logo-link">
+            <div class="logo">
+                <img src="images/karacatekel.png" alt="Karaca Tekel Logo">
+                <span class="logo-text">KARACA TEKEL</span>
+            </div>
+        </a>
+        <i class="fas fa-bars menu-toggle" id="menuToggle"></i> 
+        
+        <nav class="main-nav" id="mainNav">
+            <a href="index.html">ANA SAYFA</a>
+            <a href="cesitlerimiz.html">ÇEŞİTLERİMİZ</a>
+            <a href="hizmetlerimiz.html">SERVİS BÖLGELERİMİZ</a>
+            <a href="iletisim.html">İLETİŞİM</a>
+        </nav>
+    </div>
+</header>
+
+
+    <section class="page-hero-title">
+        <div class="hero-content">
+            <h1>Bize Ulaşın</h1>
+            <p>Sipariş hattımız, destek ve şikayetleriniz için tüm iletişim kanallarımız.</p>
+        </div>
+    </section>
+
+    <section class="contact-section">
+    <div class="contact-container">
+
+        <div class="contact-info-area">
+            <h2>Hızlı İletişim Kanalları</h2>
+
+            <p class="info-detail">
+                <i class="fas fa-motorcycle"></i> Paket Servis Hattı: 07:00 - 02:30
+            </p>
+            <p class="info-detail">
+                <i class="fas fa-clock"></i> Ofis Saatleri: 07:00 - 02:30
+            </p>
+            
+            <div class="phone-buttons-grid">
+                <a href="tel:05015169200" class="contact-phone-btn"><i class="fas fa-phone-alt"></i> 0501 516 92 00 (Hattımız)</a>
+                <a href="tel:05015269300" class="contact-phone-btn"><i class="fas fa-phone-alt"></i> 0501 526 93 00 (Servis 1)</a>
+                <a href="tel:05314053400" class="contact-phone-btn"><i class="fas fa-phone-alt"></i> 0531 405 34 00 (Servis 2)</a>
+                <a href="tel:05325599304" class="contact-phone-btn"><i class="fas fa-phone-alt"></i> 0532 559 93 04 (Destek)</a>
+            </div>
+
+            <a href="https://wa.me/905015169200?text=Merhaba,%20sipariş%20vermek%20istiyorum." class="whatsapp-large-btn" target="_blank">
+                <i class="fab fa-whatsapp"></i> WhatsApp Üzerinden Sipariş Ver
+            </a>
+            
+        </div>
+
+        <div class="contact-form-area">
+    <h2>WhatsApp'tan Hızlı Sipariş</h2>
+    <form id="whatsappForm" class="contact-form" onsubmit="sendWhatsApp(event)">
+        <textarea id="mesajText" placeholder="Örn: 1 Bira, 1 Cips. Konum gönderiyorum." required></textarea>
+        <button type="submit"><i class="fab fa-whatsapp"></i> Hemen Sipariş Ver</button>
+    </form>
+</div>
+
+<script>
+    // WhatsApp Gönderme Fonksiyonu
+    function sendWhatsApp(event) {
+        event.preventDefault(); // Formun normal gönderimini engelle
+
+        const mesaj = document.getElementById('mesajText').value;
+
+        // Mesajı URL uyumlu hale getir (Sadece kullanıcının yazdığı metni kodluyoruz)
+        const encodedMesaj = encodeURIComponent(mesaj);
+
+        // WhatsApp numaranı buraya gir
+        const whatsappNumarasi = '905528067596'; 
+        
+        // WhatsApp Linkini oluştur (Sadece mesaj içeriği gönderilecek)
+        const whatsappURL = `https://wa.me/${whatsappNumarasi}?text=${encodedMesaj}`;
+
+        // Kullanıcıyı WhatsApp'a yönlendir
+        window.open(whatsappURL, '_blank');
+    }
+
+    // Header Kaydırma Efekti
+    let prevScrollpos = window.pageYOffset;
+    window.onscroll = function() {
+        let currentScrollPos = window.pageYOffset;
+        const header = document.querySelector(".main-header");
+        if (prevScrollpos > currentScrollPos) {
+            header.classList.remove("hidden");
+        } else if (currentScrollPos > 100) { 
+            header.classList.add("hidden");
+        }
+        prevScrollpos = currentScrollPos;
+    }
+
+    // YENİ MOBİL MENÜ KODU EKLENDİ
+    document.getElementById('menuToggle').onclick = function() {
+        document.getElementById('mainNav').classList.toggle('open');
+    }
+</script>
+
+</body>
+</html>
